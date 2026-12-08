@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>준비됐수다! 실습 프롬프트</title>
+<style>
+:root{
+  --navy:#16324F; --navy2:#0F2439; --light:#F4F5F1; --paper:#FFFFFF;
+  --orange:#E8792E; --orange-t:#A8480F; --orange-l:#FCEBDD;
+  --sky:#3A9AD6; --sky-t:#1F5F8F; --sky-l:#E2F0FA;
+  --ink:#1E2A36; --muted:#5D6B78; --line:#E2E4DE;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;background:var(--light);color:var(--ink);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+b,strong{font-weight:800}
+
+/* ===== 머리 ===== */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:64px 24px 120px}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--orange);right:-160px;top:-220px;opacity:.95}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--sky);right:180px;top:150px;opacity:.9;mix-blend-mode:screen}
+.hero .wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--light);border-radius:60% 60% 0 0 / 100% 100% 0 0}
+.wrap{max-width:920px;margin:0 auto;position:relative;z-index:1}
+.pill{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.02em;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.hero h1{font-size:clamp(44px,8vw,76px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:18px 0 12px}
+.hero h1 span{color:var(--orange)}
+.hero p.sub{font-size:clamp(17px,2.4vw,21px);opacity:.92;max-width:560px}
+.hero .by{margin-top:26px;font-size:14px;opacity:.7}
+
+/* ===== 진행 단계 ===== */
+.road{max-width:920px;margin:-70px auto 0;padding:0 24px;position:relative;z-index:2}
+.road-in{background:var(--paper);border-radius:var(--radius);box-shadow:0 12px 32px rgba(22,50,79,.12);padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.road a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;transition:background .15s}
+.road a:hover{background:var(--light)}
+.road .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--sky-l);position:relative}
+.road a.done .ic{background:var(--orange)}
+.road a.done .ic::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:900}
+.road .t{font-size:14px;font-weight:800;text-align:center}
+.road .n{font-size:12px;color:var(--muted)}
+
+/* ===== 상단 바 ===== */
+.bar{position:sticky;top:0;z-index:20;background:rgba(244,245,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.on{border-color:var(--line)}
+.bar-in{max-width:920px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px}
+.bar .logo{font-weight:900;color:var(--navy);font-size:17px;white-space:nowrap}
+.bar .logo span{color:var(--orange)}
+.bar nav{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.bar nav a{text-decoration:none;font-size:14px;font-weight:700;color:var(--muted);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.bar nav a:hover{background:#fff;color:var(--navy)}
+
+main{max-width:920px;margin:0 auto;padding:36px 24px 40px}
+
+/* ===== 준비물 ===== */
+.ready{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.ready .box{background:var(--paper);border-radius:var(--radius);padding:20px;border:1px solid var(--line)}
+.ready .em{font-size:28px}
+.ready h3{font-size:17px;margin:8px 0 4px;color:var(--navy)}
+.ready p{font-size:15px;color:var(--muted)}
+.hint{background:var(--sky-l);color:var(--sky-t);border-radius:14px;padding:14px 18px;font-size:15px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+
+/* ===== 단계 ===== */
+.step{background:var(--paper);border-radius:24px;margin-top:34px;overflow:hidden;border:1px solid var(--line);box-shadow:0 2px 0 rgba(22,50,79,.03)}
+.step-head{display:flex;align-items:center;gap:18px;padding:26px 28px 6px}
+.num{flex:none;width:64px;height:64px;border-radius:20px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:900;position:relative}
+.num small{position:absolute;top:-8px;right:-10px;font-size:20px;background:var(--paper);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.step:nth-of-type(even) .num{background:var(--orange)}
+.step-head h2{font-size:clamp(22px,3.4vw,28px);letter-spacing:-.02em;color:var(--navy);line-height:1.25}
+.step-head .kicker{font-size:13px;font-weight:800;color:var(--orange-t);letter-spacing:.06em}
+.step-body{padding:8px 28px 28px}
+.step-body > p{font-size:16px;margin:10px 0}
+
+.attach{display:flex;gap:12px;align-items:center;background:var(--orange-l);border-radius:14px;padding:14px 16px;margin:14px 0}
+.attach .clip{font-size:22px}
+.attach p{font-size:15px;color:var(--orange-t);font-weight:700}
+
+.prompt{position:relative;margin-top:16px;border-radius:16px;background:var(--navy2);color:#E9EEF3;overflow:hidden}
+.prompt-top{display:flex;align-items:center;gap:7px;padding:12px 14px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.07)}
+.prompt-top i{width:11px;height:11px;border-radius:50%;background:#F06D5B;display:block}
+.prompt-top i:nth-child(2){background:#F2C14E}
+.prompt-top i:nth-child(3){background:#61C07A}
+.prompt-top span{font-size:13px;opacity:.7;margin-left:8px}
+.copy{margin-left:auto;font:inherit;font-size:14px;font-weight:800;border:0;cursor:pointer;color:var(--navy);background:#fff;padding:8px 16px;border-radius:999px;display:flex;gap:6px;align-items:center;transition:transform .1s,background .2s}
+.copy:hover{transform:translateY(-1px)}
+.copy:active{transform:scale(.97)}
+.copy.ok{background:#61C07A;color:#fff}
+pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.75;padding:18px 22px 22px;max-height:420px;overflow:auto}
+pre.open{max-height:none}
+.more{display:block;width:100%;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:#fff;padding:11px;background:linear-gradient(transparent,rgba(255,255,255,.06));border-top:1px solid rgba(255,255,255,.08)}
+
+.check{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px 18px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;user-select:none;transition:all .2s}
+.check input{display:none}
+.check .box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #C6CBC2;display:grid;place-items:center;font-weight:900;color:#fff;transition:all .2s}
+.check p{font-size:15px}
+.check p b{color:var(--navy)}
+.check.on{border-style:solid;border-color:var(--orange);background:var(--orange-l)}
+.check.on .box{background:var(--orange);border-color:var(--orange)}
+.check.on .box::after{content:"✓"}
+
+.note{margin-top:14px;font-size:14px;color:var(--muted);padding-left:14px;border-left:3px solid var(--sky)}
+
+/* ===== 막힐 때 ===== */
+.sec-title{display:flex;align-items:center;gap:12px;margin:54px 0 16px}
+.sec-title h2{font-size:26px;color:var(--navy);letter-spacing:-.02em}
+.sec-title .em{font-size:28px}
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.faq div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.faq h3{font-size:16px;color:var(--orange-t);margin-bottom:6px}
+.faq p{font-size:15px}
+code{font-family:Consolas,monospace;background:var(--light);padding:1px 6px;border-radius:6px;font-size:.92em}
+
+/* ===== 숙제 ===== */
+.hw{margin-top:54px;border-radius:28px;background:var(--navy);color:#fff;padding:36px 32px;position:relative;overflow:hidden}
+.hw::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--orange);right:-90px;bottom:-130px}
+.hw > *{position:relative}
+.hw .pill{background:var(--orange);border:0}
+.hw h2{font-size:clamp(24px,4vw,32px);margin:14px 0 10px;letter-spacing:-.02em;line-height:1.3}
+.hw p{font-size:16px;opacity:.9;max-width:620px}
+.hw .board{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;color:var(--navy);font-weight:900;padding:12px 20px;border-radius:14px;font-size:17px}
+.hw .more-note{margin-top:22px;font-size:14px;opacity:.75;max-width:620px}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 24px 50px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--navy);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:transform .25s;z-index:50}
+.toast.show{transform:translate(-50%,0)}
+
+@media (max-width:720px){
+  .ready,.faq{grid-template-columns:1fr}
+  .road-in{grid-template-columns:repeat(2,1fr)}
+  .step-head,.step-body{padding-left:18px;padding-right:18px}
+  .num{width:54px;height:54px;font-size:26px}
+  .bar .logo{display:none}
+  .hero::after{display:none}
+}
+@media print{
+  .bar,.road,.copy,.more,.toast{display:none}
+  pre{max-height:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">AI 일잘러가 알려주는 AI활용법 · 실습</span>
+    <h1>준비됐수다<span>!</span></h1>
+    <p class="sub">명단과 날짜만 넣으면 명패·서명부·날씨까지.<br>웍스AI에 말로 주문해서 행사준비 도우미를 만들어 봐요.</p>
+    <p class="by">제주특별자치도 AI혁신추진단</p>
+  </div>
+  <div class="wave"></div>
+</header>
+
+<div class="road">
+  <div class="road-in">
+    <a href="#s1" data-step="1"><span class="ic">🪧</span><span class="n">1단계</span><span class="t">명패</span></a>
+    <a href="#s2" data-step="2"><span class="ic">✍️</span><span class="n">2단계</span><span class="t">서명부</span></a>
+    <a href="#s3" data-step="3"><span class="ic">🌤️</span><span class="n">3단계</span><span class="t">날씨</span></a>
+    <a href="#s4" data-step="4"><span class="ic">🎨</span><span class="n">4단계</span><span class="t">내 것으로</span></a>
+  </div>
+</div>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="logo">준비됐수다<span>!</span></div>
+    <nav>
+      <a href="#ready">준비물</a>
+      <a href="#s1">1 명패</a>
+      <a href="#s2">2 서명부</a>
+      <a href="#s3">3 날씨</a>
+      <a href="#s4">4 내 것으로</a>
+      <a href="#help">막힐 때</a>
+      <a href="#hw">숙제</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+
+  <section id="ready">
+    <div class="ready">
+      <div class="box"><div class="em">💬</div><h3>웍스AI</h3><p>기관 계정으로 로그인해 새 대화창을 열어 두세요.</p></div>
+      <div class="box"><div class="em">🖼️</div><h3>이미지 3장</h3><p>예시 명패, 기관 로고, 도정 문구. 강사가 나눠 드려요.</p></div>
+      <div class="box"><div class="em">📂</div><h3>나눠 쓰기</h3><p>완성한 파일은 'AI 일잘러.zip' 게시판에 올려요.</p></div>
+    </div>
+    <div class="hint">💡 <span>단계마다 <b>같은 대화창</b>에서 이어서 보내세요. 프롬프트는 오른쪽 위 [복사] 버튼으로 통째로 복사하면 돼요.</span></div>
+  </section>
+
+  <!-- 1단계 -->
+  <section class="step" id="s1">
+    <div class="step-head">
+      <div class="num">1<small>🪧</small></div>
+      <div><p class="kicker">STEP 1</p><h2>명패 만들기</h2></div>
+    </div>
+    <div class="step-body">
+      <div class="attach"><span class="clip">📎</span><p>웍스AI에는 예시 명패 이미지 1장만 첨부하세요. 로고와 도정 문구는 완성된 프로그램 화면에서 올려요.</p></div>
+      <div class="prompt">
+        <div class="prompt-top"><i></i><i></i><i></i><span>웍스AI에 붙여 넣기</span><button class="copy" data-target="p1">📋 복사</button></div>
+<pre id="p1">첨부한 예시 이미지와 같은 탁상용 명패를 자동으로 만드는 프로그램을 HTML 파일 하나로 만들어줘.
+
+[화면]
+- 맨 위 제목은 "준비됐수다!", 부제는 "명단과 날짜만 넣으면 명패·서명부·날씨까지, 행사준비 도우미"
+- 화면의 모든 글자는 한국어로
+
+[명패 모양]
+- 크기는 270×210mm. 가운데 접는 선을 기준으로 위아래 두 면이 똑같고, 위쪽 면은 180° 뒤집어서 접었을 때 양쪽에서 똑바로 보이게
+- 각 면은 접는 선 쪽부터: 상단 띠(왼쪽 로고, 오른쪽 도정 문구) → 하늘색 가로선 → 부서명(중간 크기) → 성명(아주 크고 굵게) + 직급(성명 오른쪽에 작게)
+- 글꼴은 맑은 고딕 굵게. 이름이 길면 칸을 넘지 않게 글자 크기를 자동으로 줄여줘
+
+[로고·도정 문구]
+- [로고 올리기], [도정 문구 올리기] 버튼으로 이미지를 넣고, 브라우저에 저장해서 다음에 열어도 그대로 나오게
+- 아직 안 올렸으면 그 자리에 "로고를 올려 주세요" 같은 안내를 보여줘
+
+[명단 입력]
+- 부서·성명·직급 칸에 입력하고 [추가] 버튼이나 Enter로 추가. 추가한 뒤에도 부서 칸은 그대로 남겨줘
+- 아래 표에서 고치기·삭제·순서 바꾸기가 되게. 새로 추가한 사람은 체크된 상태로
+- 엑셀(.xlsx, .csv) 업로드로 한 번에 넣기. 첫 줄은 "부서, 성명, 직급". 샘플 양식 내려받기 버튼도
+
+[출력]
+- 화면 오른쪽에 실시간 미리보기
+- [전체 인쇄], [체크한 사람만 인쇄]: 1명당 A4 가로 1장, 가운데 정렬, 명패만 인쇄
+- [전체 PPT 저장], [체크한 사람만 PPT 저장]: 슬라이드 크기 27×21cm, 글자는 텍스트 상자로 고칠 수 있게, 로고와 도정 문구는 이미지로
+
+[만드는 방법]
+- 엑셀 읽기는 SheetJS, PPT 만들기는 PptxGenJS를 CDN으로 불러와도 돼
+- 명단은 브라우저에 자동 저장
+
+완성되면 index.html을 내려받을 수 있는 파일로 줘.</pre>
+      </div>
+      <label class="check" data-step="1"><input type="checkbox"><span class="box"></span><p><b>확인</b> · index.html을 내려받아 열고, [로고 올리기]·[도정 문구 올리기]로 이미지를 넣은 뒤 이름 몇 개를 입력해 미리보기가 나오는지 봐요.</p></label>
+      <p class="note">로고는 한 번 올리면 다음에 열어도 남아 있어요.</p>
+    </div>
+  </section>
+
+  <!-- 2단계 -->
+  <section class="step" id="s2">
+    <div class="step-head">
+      <div class="num">2<small>✍️</small></div>
+      <div><p class="kicker">STEP 2</p><h2>서명부 추가하기</h2></div>
+    </div>
+    <div class="step-body">
+      <p>명패가 잘 나오면 같은 대화창에서 이어서 보내요.</p>
+      <div class="prompt">
+        <div class="prompt-top"><i></i><i></i><i></i><span>웍스AI에 붙여 넣기</span><button class="copy" data-target="p2">📋 복사</button></div>
+<pre id="p2">지금 만든 명패 프로그램에 "서명부" 탭을 추가해줘. 기존 기능은 그대로 둬.
+
+[행사 정보]
+- 화면 맨 위(탭 위)에 행사 정보 칸을 두고 모든 탭이 같이 쓰게 해줘: 행사명, 날짜, 시간, 장소
+- 입력한 내용은 브라우저에 자동 저장
+
+[서명부]
+- 명패에서 입력한 명단을 그대로 가져와. 전체를 넣을지 체크한 사람만 넣을지 고를 수 있게
+- 정렬: 입력한 순서 / 부서순 / 이름순
+- 맨 위에 행사명, 그 아래 일시·장소
+- 표 칸: 번호, 소속, 직급, 성명, 서명
+- 표 끝에 현장 참석자용 빈 줄 5줄
+- 21명 이상이면 다음 장으로 넘어가고, 장마다 칸 제목 줄을 반복
+
+[출력]
+- [서명부 인쇄]: A4 세로. 명패 인쇄(A4 가로)와 방향이 섞이지 않게 해줘
+- [엑셀로 저장]: 같은 내용을 .xlsx로
+
+수정된 index.html 전체를 내려받을 수 있는 파일로 줘.</pre>
+      </div>
+      <label class="check" data-step="2"><input type="checkbox"><span class="box"></span><p><b>확인</b> · 명단에 21명 이상을 넣고 서명부가 2쪽으로 넘어가는지 봐요.</p></label>
+    </div>
+  </section>
+
+  <!-- 3단계 -->
+  <section class="step" id="s3">
+    <div class="step-head">
+      <div class="num">3<small>🌤️</small></div>
+      <div><p class="kicker">STEP 3</p><h2>행사 당일 날씨 붙이기</h2></div>
+    </div>
+    <div class="step-body">
+      <p>기상청 API는 키를 발급받아야 하고, 그 키를 HTML에 넣으면 누구나 볼 수 있어요. 그래서 오늘은 키가 필요 없는 <b>Open-Meteo</b>를 써요.</p>
+      <div class="attach" style="background:var(--sky-l)"><span class="clip">↩️</span><p style="color:var(--sky-t)">같은 대화창에서 이어서 보내요. 새 대화창이라면 지금 쓰는 index.html을 첨부하고 보내세요.</p></div>
+      <div class="prompt">
+        <div class="prompt-top"><i></i><i></i><i></i><span>웍스AI에 붙여 넣기</span><button class="copy" data-target="p3">📋 복사</button></div>
+<pre id="p3">지금 만든 프로그램에 행사 당일 날씨 기능을 추가해줘. 기존 기능은 그대로 둬.
+
+[어디에]
+- 화면 맨 위 행사 정보 칸에 "지역"을 추가해줘 (제주시, 서귀포시, 성산, 한림, 대정, 표선 중 선택)
+- 행사 날짜와 지역이 정해지면 행사 정보 바로 아래에 날씨 카드가 자동으로 나오게
+
+[날씨 데이터]
+- Open-Meteo 예보 API(키 필요 없음)를 써줘. 지역별 위도·경도는 프로그램 안에 넣어 둬
+- 행사 날짜가 16일보다 많이 남았으면 "행사 16일 전부터 예보를 볼 수 있어요"라고 안내
+- 지난 날짜면 "이미 지난 날짜예요"라고 안내
+
+[날씨 카드]
+- 날씨 아이콘과 설명(맑음, 흐림, 비 등), 최고·최저기온, 강수확률, 바람(m/s)
+- 행사 시간 앞뒤의 시간별 기온·강수확률
+- 준비 팁: 강수확률 60% 이상이면 "우산·우비 준비", 바람 9m/s 이상이면 "현수막·천막 고정 확인", 30도 이상이면 "생수·그늘 준비", 5도 이하면 "핫팩·담요 준비"
+- [새로고침] 버튼과 마지막으로 불러온 시각 표시
+
+수정된 index.html 전체를 내려받을 수 있는 파일로 줘.</pre>
+      </div>
+      <label class="check" data-step="3"><input type="checkbox"><span class="box"></span><p><b>확인</b> · 일주일 뒤 날짜와 제주시를 넣어 날씨 카드가 뜨는지 봐요.</p></label>
+    </div>
+  </section>
+
+  <!-- 4단계 -->
+  <section class="step" id="s4">
+    <div class="step-head">
+      <div class="num">4<small>🎨</small></div>
+      <div><p class="kicker">STEP 4</p><h2>내 것으로 바꾸기</h2></div>
+    </div>
+    <div class="step-body">
+      <p>하고 싶은 것 하나를 골라 같은 대화창에 요청해요. 끝에 <b>"기존 기능은 그대로 둬"</b>를 꼭 붙이세요.</p>
+      <div class="prompt">
+        <div class="prompt-top"><i></i><i></i><i></i><span>하나 골라 바꿔 쓰기</span><button class="copy" data-target="p4">📋 복사</button></div>
+<pre id="p4">(아래 예시 중 하나를 고르거나, 내 업무에 맞게 바꿔 쓰세요)
+- 전체 디자인을 연말 분위기로 바꿔줘. 기존 기능은 그대로 둬.
+- 같은 명단으로 워크숍용 목걸이 이름표(A4 한 장에 8명)를 만드는 탭을 추가해줘. 기존 기능은 그대로 둬.
+- 서명부에 연락처 칸을 추가해줘. 기존 기능은 그대로 둬.</pre>
+      </div>
+      <label class="check" data-step="4"><input type="checkbox"><span class="box"></span><p><b>확인</b> · 옆 사람에게 화면을 보여 주며 뭐가 달라졌는지 비교해 봐요.</p></label>
+    </div>
+  </section>
+
+  <!-- 막힐 때 -->
+  <div class="sec-title" id="help"><span class="em">🧯</span><h2>막힐 때</h2></div>
+  <div class="faq">
+    <div><h3>결과물이 중간에 끊겨요</h3><p>"이어서 계속 써줘"라고 보내요.</p></div>
+    <div><h3>잘 되던 기능이 사라졌어요</h3><p>"기존 기능은 그대로 둬"를 넣어 다시 요청해요.</p></div>
+    <div><h3>화면이 비어 있거나 버튼이 안 돼요</h3><p><code>F12</code> › Console의 빨간 오류를 복사해 "이 오류 고쳐줘"와 함께 붙여 넣어요.</p></div>
+    <div><h3>날씨가 안 떠요</h3><p>행사 날짜가 16일 이내인지 확인하고, 그래도 안 되면 위처럼 오류를 붙여 넣어요.</p></div>
+    <div><h3>PPT에 로고가 빠졌어요</h3><p>[로고 올리기]와 [도정 문구 올리기]로 이미지를 다시 올린 뒤 저장해요.</p></div>
+    <div><h3>날씨 서버에 연결하지 못해요</h3><p>인터넷이 되는 PC에서 열었는지 확인해요. 기관망에서 open-meteo.com이 막혀 있을 수 있어요.</p></div>
+  </div>
+
+  <!-- 숙제 -->
+  <section class="hw" id="hw">
+    <span class="pill">숙제</span>
+    <h2>내 반복 업무 하나,<br>웍스AI에 말로 만들어 보세요</h2>
+    <p>매번 손으로 하던 귀찮은 일 하나를 골라 오늘처럼 주문해 보세요. 완성한 파일은 게시판에 올려 동료와 나눠 써요.</p>
+    <div class="board">📂 AI 일잘러.zip 게시판</div>
+    <p class="more-note">키가 필요한 공공데이터포털 API를 쓰고 싶어지면, 키가 드러나지 않도록 GitHub Actions나 Vercel 같은 심부름꾼(중계기)을 두는 게 안전해요. 브라우저가 아예 막는 API(CORS)도 심부름꾼으로 풀 수 있어요.</p>
+  </section>
+
+</main>
+
+<footer>제주특별자치도 AI혁신추진단 · 「AI 일잘러가 알려주는 AI활용법」 실습 자료</footer>
+
+<div class="toast" id="toast">복사했어요! 웍스AI에 붙여 넣으세요</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'), timer;
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},1800)}
+
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=document.getElementById(btn.dataset.target).textContent;
+      function done(ok){
+        if(ok){btn.classList.add('ok');btn.textContent='✓ 복사됨';showToast('복사했어요! 웍스AI에 붙여 넣으세요');
+          setTimeout(function(){btn.classList.remove('ok');btn.textContent='📋 복사'},2000);}
+        else showToast('복사가 안 됐어요. 글을 직접 드래그해 주세요');
+      }
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(fallbackCopy(text))})}
+      else done(fallbackCopy(text));
+    });
+  });
+
+  /* 긴 프롬프트 접기·펼치기 */
+  document.querySelectorAll('pre').forEach(function(pre){
+    if(pre.scrollHeight>pre.clientHeight+8){
+      var b=document.createElement('button');b.className='more';b.textContent='▼ 전체 펼쳐 보기';
+      b.onclick=function(){pre.classList.toggle('open');b.textContent=pre.classList.contains('open')?'▲ 접기':'▼ 전체 펼쳐 보기'};
+      pre.parentNode.appendChild(b);
+    }
+  });
+
+  /* 단계 완료 체크 (이 브라우저에만 저장) */
+  var KEY='junbi-steps', state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function paint(){
+    document.querySelectorAll('.check').forEach(function(c){c.classList.toggle('on',!!state[c.dataset.step])});
+    document.querySelectorAll('.road a').forEach(function(a){a.classList.toggle('done',!!state[a.dataset.step])});
+  }
+  document.querySelectorAll('.check').forEach(function(c){
+    c.addEventListener('click',function(e){
+      e.preventDefault();var s=c.dataset.step;state[s]=!state[s];
+      try{localStorage.setItem(KEY,JSON.stringify(state))}catch(err){}
+      paint();if(state[s])showToast(s==='4'?'다 했어요! 🎉':s+'단계 완료! 다음 단계로 가 볼까요?');
+    });
+  });
+  paint();
+
+  var bar=document.getElementById('bar');
+  window.addEventListener('scroll',function(){bar.classList.toggle('on',window.scrollY>300)},{passive:true});
+})();
+</script>
+</body>
+</html>
