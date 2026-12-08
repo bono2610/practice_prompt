@@ -123,6 +123,20 @@ pre.open{max-height:none}
 
 .note{margin-top:14px;font-size:14px;color:var(--muted);padding-left:14px;border-left:3px solid var(--sky)}
 
+
+.lbl{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;font-weight:800;color:var(--navy)}
+.lbl .n{width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:13px}
+.prompt.short{background:var(--orange-t)}
+.prompt.short .prompt-top{background:rgba(0,0,0,.12)}
+.then{margin-top:12px;font-size:15px;color:var(--ink);background:var(--light);border-radius:12px;padding:12px 16px}
+details.fallback{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+details.fallback > summary{cursor:pointer;list-style:none;padding:14px 18px;font-size:15px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:8px}
+details.fallback > summary::-webkit-details-marker{display:none}
+details.fallback > summary::before{content:"▶";font-size:11px;transition:transform .2s}
+details.fallback[open] > summary::before{transform:rotate(90deg)}
+details.fallback > .prompt{margin:0 14px 14px}
+details.fallback pre{max-height:none}
+
 /* ===== 막힐 때 ===== */
 .sec-title{display:flex;align-items:center;gap:12px;margin:54px 0 16px}
 .sec-title h2{font-size:26px;color:var(--navy);letter-spacing:-.02em}
@@ -207,7 +221,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 24px 50p
       <div class="box"><div class="em">🖼️</div><h3>이미지 3장</h3><p>예시 명패, 기관 로고, 도정 문구. 바로 아래에서 내려받아요.</p></div>
       <div class="box"><div class="em">📂</div><h3>나눠 쓰기</h3><p>완성한 파일은 'AI 일잘러.zip' 게시판에 올려요.</p></div>
     </div>
-    <div class="hint">💡 <span>단계마다 <b>같은 대화창</b>에서 이어서 보내세요. 프롬프트는 오른쪽 위 [복사] 버튼으로 통째로 복사하면 돼요.</span></div>
+    <div class="hint">💡 <span>프롬프트를 직접 쓰지 말고, <b>내 상황을 설명해서 AI에게 프롬프트를 받으세요.</b> 단계마다 같은 대화창에서 이어서 보내면 돼요.</span></div>
     <div class="kit" id="kit">
       <div class="kit-head"><h3>📥 실습 재료 내려받기</h3><span>[내려받기]를 눌러 PC에 저장해 두세요.</span></div>
       <div class="kit-grid">
@@ -230,8 +244,21 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 24px 50p
     </div>
     <div class="step-body">
       <div class="attach"><span class="clip">📎</span><p>웍스AI에는 <a href="#kit">예시 명패</a> 이미지 1장만 첨부하세요. 로고와 도정 문구는 완성된 프로그램 화면에서 올려요.</p></div>
+      <p class="lbl"><span class="n">1</span>먼저 이렇게 시작해요</p>
+      <div class="prompt short">
+        <div class="prompt-top"><i></i><i></i><i></i><span>내 상황 설명하기</span><button class="copy" data-target="p1s">📋 복사</button></div>
+<pre id="p1s">"준비됐수다!"라는 행사준비 도우미를 HTML 파일 하나로 만들고 싶어.
+첫 기능은 첨부한 샘플 같은 탁상용 명패 만들기야.
+- 명단은 직접 입력하거나 엑셀로 올리기
+- 270×210mm, 반으로 접는 양면 명패(위쪽 면은 거꾸로)
+- 로고·도정 문구는 화면에서 직접 올리기
+- 인쇄, PPT 저장
+바로 만들지 말고, 이걸 만들 프롬프트부터 써 줘.</pre>
+      </div>
+      <p class="then"><b>2</b> AI가 써 준 프롬프트를 읽고, 빠진 것을 고친 뒤 <b>"이대로 만들어줘"</b>라고 보내요.</p>
+      <details class="fallback"><summary>막히면 이걸 쓰세요 · 완성 프롬프트</summary>
       <div class="prompt">
-        <div class="prompt-top"><i></i><i></i><i></i><span>웍스AI에 붙여 넣기</span><button class="copy" data-target="p1">📋 복사</button></div>
+        <div class="prompt-top"><i></i><i></i><i></i><span>완성 프롬프트</span><button class="copy" data-target="p1">📋 복사</button></div>
 <pre id="p1">"준비됐수다!"라는 행사준비 도우미 프로그램을 HTML 파일 하나로 만들 거야.
 첫 단계로, 첨부한 예시 이미지와 같은 탁상용 명패를 자동으로 만드는 기능부터 만들어줘.
 
@@ -265,6 +292,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 24px 50p
 
 완성되면 index.html을 내려받을 수 있는 파일로 줘.</pre>
       </div>
+      </details>
       <label class="check" data-step="1"><input type="checkbox"><span class="box"></span><p><b>확인</b> · index.html을 내려받아 열고, [로고 올리기]·[도정 문구 올리기]로 이미지를 넣은 뒤 이름 몇 개를 입력해 미리보기가 나오는지 봐요.</p></label>
       <p class="note">로고는 한 번 올리면 다음에 열어도 남아 있어요.</p>
     </div>
@@ -278,8 +306,19 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 24px 50p
     </div>
     <div class="step-body">
       <p>명패가 잘 나오면 같은 대화창에서 이어서 보내요.</p>
+      <p class="lbl"><span class="n">1</span>먼저 이렇게 시작해요</p>
+      <div class="prompt short">
+        <div class="prompt-top"><i></i><i></i><i></i><span>내 상황 설명하기</span><button class="copy" data-target="p2s">📋 복사</button></div>
+<pre id="p2s">이어서 같은 명단으로 "서명부" 탭을 추가하고 싶어. 기존 기능은 그대로 둬.
+- 행사명·날짜·시간·장소는 맨 위에 한 번만 입력
+- 번호·소속·직급·성명·서명 칸, 빈 줄 몇 줄
+- 인쇄(A4 세로), 엑셀 저장
+바로 만들지 말고, 이걸 추가할 프롬프트부터 써 줘.</pre>
+      </div>
+      <p class="then"><b>2</b> AI가 써 준 프롬프트를 읽고, 빠진 것을 고친 뒤 <b>"이대로 만들어줘"</b>라고 보내요.</p>
+      <details class="fallback"><summary>막히면 이걸 쓰세요 · 완성 프롬프트</summary>
       <div class="prompt">
-        <div class="prompt-top"><i></i><i></i><i></i><span>웍스AI에 붙여 넣기</span><button class="copy" data-target="p2">📋 복사</button></div>
+        <div class="prompt-top"><i></i><i></i><i></i><span>완성 프롬프트</span><button class="copy" data-target="p2">📋 복사</button></div>
 <pre id="p2">지금 만든 명패 프로그램에 "서명부" 탭을 추가해줘. 기존 기능은 그대로 둬.
 
 [행사 정보]
@@ -300,6 +339,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 24px 50p
 
 수정된 index.html 전체를 내려받을 수 있는 파일로 줘.</pre>
       </div>
+      </details>
       <label class="check" data-step="2"><input type="checkbox"><span class="box"></span><p><b>확인</b> · 명단에 21명 이상을 넣고 서명부가 2쪽으로 넘어가는지 봐요.</p></label>
     </div>
   </section>
@@ -313,8 +353,19 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 24px 50p
     <div class="step-body">
       <p>기상청 API는 키를 발급받아야 하고, 그 키를 HTML에 넣으면 누구나 볼 수 있어요. 그래서 오늘은 키가 필요 없는 <b>Open-Meteo</b>를 써요.</p>
       <div class="attach" style="background:var(--sky-l)"><span class="clip">↩️</span><p style="color:var(--sky-t)">같은 대화창에서 이어서 보내요. 새 대화창이라면 지금 쓰는 index.html을 첨부하고 보내세요.</p></div>
+      <p class="lbl"><span class="n">1</span>먼저 이렇게 시작해요</p>
+      <div class="prompt short">
+        <div class="prompt-top"><i></i><i></i><i></i><span>내 상황 설명하기</span><button class="copy" data-target="p3s">📋 복사</button></div>
+<pre id="p3s">이어서 행사 당일 날씨 기능을 추가하고 싶어. 기존 기능은 그대로 둬.
+- 맨 위 행사 정보에 지역 선택 추가
+- 날짜·지역을 넣으면 예보와 준비 팁(우산 등)이 자동으로
+- 키가 필요 없는 Open-Meteo 사용
+바로 만들지 말고, 이걸 추가할 프롬프트부터 써 줘.</pre>
+      </div>
+      <p class="then"><b>2</b> AI가 써 준 프롬프트를 읽고, 빠진 것을 고친 뒤 <b>"이대로 만들어줘"</b>라고 보내요.</p>
+      <details class="fallback"><summary>막히면 이걸 쓰세요 · 완성 프롬프트</summary>
       <div class="prompt">
-        <div class="prompt-top"><i></i><i></i><i></i><span>웍스AI에 붙여 넣기</span><button class="copy" data-target="p3">📋 복사</button></div>
+        <div class="prompt-top"><i></i><i></i><i></i><span>완성 프롬프트</span><button class="copy" data-target="p3">📋 복사</button></div>
 <pre id="p3">지금 만든 프로그램에 행사 당일 날씨 기능을 추가해줘. 기존 기능은 그대로 둬.
 
 [어디에]
@@ -334,6 +385,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 24px 50p
 
 수정된 index.html 전체를 내려받을 수 있는 파일로 줘.</pre>
       </div>
+      </details>
       <label class="check" data-step="3"><input type="checkbox"><span class="box"></span><p><b>확인</b> · 일주일 뒤 날짜와 제주시를 넣어 날씨 카드가 뜨는지 봐요.</p></label>
     </div>
   </section>
