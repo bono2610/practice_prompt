@@ -70,7 +70,7 @@ main{max-width:920px;margin:0 auto;padding:36px 24px 40px}
 .kit-head span{font-size:14px;color:var(--muted)}
 .kit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .item{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
-.item .thumb{height:150px;display:grid;place-items:center;background:repeating-conic-gradient(#F4F5F1 0 25%,#fff 0 50%) 0 0/16px 16px;padding:14px;border-bottom:1px solid var(--line)}
+.item .thumb{height:150px;display:grid;place-items:center;background:#F6F7F4;padding:14px;border-bottom:1px solid var(--line)}
 .item .thumb{overflow:hidden}
 .item .thumb img{display:block;max-width:100%;max-height:122px;width:auto;height:auto;object-fit:contain;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .item .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -403,9 +403,19 @@ footer{font-size:15px}
       <p>기상청 API는 키를 발급받아야 하고, 그 키를 HTML에 넣으면 누구나 볼 수 있어요. 그래서 오늘은 키가 필요 없는 <b>Open-Meteo</b>를 써요.</p>
       <p>이번에는 이미 만든 명패에 기능 하나만 붙이는 거라 요구사항이 분명해요. <b>프롬프트를 받지 않고 바로 만들어요.</b></p>
       <div class="attach" style="background:var(--sky-l)"><span class="clip">↩️</span><p style="color:var(--sky-t)">같은 대화창에서 이어서 보내요. 새 대화창이라면 지금 쓰는 index.html을 첨부하고 보내세요.</p></div>
-      <p class="lbl"><span class="n">1</span>이대로 붙여 넣어요</p>
+      <p class="lbl"><span class="n">1</span>이대로 보내요</p>
       <div class="prompt short">
-        <div class="prompt-top"><i></i><i></i><i></i><span>바로 만들기 · 완성 프롬프트</span><button class="copy" data-target="p2">📋 복사</button></div>
+        <div class="prompt-top"><i></i><i></i><i></i><span>바로 만들기</span><button class="copy" data-target="p2s">📋 복사</button></div>
+<pre id="p2s">이어서 행사 당일 날씨 기능을 추가하고 싶어. 기존 기능은 그대로 둬.
+- 날씨 카드 안에 날짜·지역·시작 시간 입력 칸
+- 입력하면 예보와 준비 팁(우산 등)이 자동으로
+- 키가 필요 없는 Open-Meteo 사용
+이대로 바로 만들어줘.</pre>
+      </div>
+      <p class="then"><b>2</b> 받은 index.html을 내려받아 열고, 날씨 카드에 날짜와 지역을 넣어 봐요.</p>
+      <details class="fallback"><summary>막히면 이걸 쓰세요 · 완성 프롬프트</summary>
+      <div class="prompt">
+        <div class="prompt-top"><i></i><i></i><i></i><span>완성 프롬프트</span><button class="copy" data-target="p2">📋 복사</button></div>
 <pre id="p2">지금 만든 명패 프로그램에 행사 당일 날씨 기능을 추가해줘. 기존 기능은 그대로 둬.
 
 [어디에]
@@ -426,7 +436,7 @@ footer{font-size:15px}
 
 수정된 index.html 전체를 내려받을 수 있는 파일로 줘.</pre>
       </div>
-      <p class="then"><b>2</b> 받은 index.html을 내려받아 열고, 날씨 카드에 날짜와 지역을 넣어 봐요.</p>
+      </details>
       <label class="check" data-step="2"><input type="checkbox"><span class="box"></span><p><b>확인</b> · 오늘 날짜와 이 강연장 지역을 넣고, 창밖 날씨와 맞는지 비교해 봐요.</p></label>
     </div>
   </section>
@@ -455,7 +465,8 @@ footer{font-size:15px}
         <div class="prompt-top"><i></i><i></i><i></i><span>하나 골라 바꿔 쓰기</span><button class="copy" data-target="p3">📋 복사</button></div>
 <pre id="p3">(아래 예시 중 하나를 고르거나, 내 업무에 맞게 바꿔 쓰세요)
 - 전체 디자인을 연말 분위기로 바꿔줘. 기존 기능은 그대로 둬.
-- 같은 명단으로 워크숍용 목걸이 이름표(A4 한 장에 8명)를 만드는 탭을 추가해줘. 기존 기능은 그대로 둬.</pre>
+- 같은 명단으로 워크숍용 목걸이 이름표(A4 한 장에 8명)를 만드는 탭을 추가해줘. 기존 기능은 그대로 둬.
+- 회의실 문 앞에 붙일 A4 안내문(행사명·일시·장소를 큰 글씨로)을 만드는 탭을 추가해줘. 행사명·장소는 입력 칸을 두고, 날짜·시간은 날씨 카드에 넣은 값을 써줘. 기존 기능은 그대로 둬.</pre>
       </div>
       <label class="check" data-step="3"><input type="checkbox"><span class="box"></span><p><b>확인</b> · 옆 사람에게 화면을 보여 주며 뭐가 달라졌는지 비교해 봐요.</p></label>
     </div>
