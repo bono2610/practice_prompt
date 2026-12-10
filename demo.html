@@ -227,14 +227,29 @@
   <!-- 왼쪽: 입력 / 설정 -->
   <div>
     <div class="tabs">
-      <button class="tab active" data-tab="input">명단 입력</button>
+      <button class="tab active" data-tab="input">행사·명단</button>
       <button class="tab" data-tab="design">디자인 설정</button>
       <button class="tab" data-tab="sign">서명부</button>
       <button class="tab" data-tab="door">문앞 안내문</button>
     </div>
 
-    <!-- 명단 입력 탭 -->
+    <!-- 행사·명단 탭 -->
     <div class="card tabpanel active" id="tab-input">
+      <div class="section">
+        <h2>행사 정보 <small style="font-weight:400;color:var(--muted)">날씨 · 서명부 · 문앞 안내문에 함께 쓰입니다</small></h2>
+        <div class="grid2">
+          <div class="set" style="grid-column:1/-1"><div class="lab">행사명 <small style="color:var(--muted)">「 」 안에 들어갑니다</small></div><input type="text" data-sign="title" placeholder="예: 2026년 하반기 청렴교육"></div>
+          <div class="set"><div class="lab">날짜</div><input type="date" data-sign="date"></div>
+          <div class="set"><div class="lab">장소</div><input type="text" data-sign="place" placeholder="예: 도청 대회의실"></div>
+          <div class="set"><div class="lab">지역 <small style="color:var(--muted)">날씨에 쓰입니다</small></div>
+            <select data-sign="region">
+              <option>제주시</option><option>서귀포시</option><option>한림</option><option>애월</option><option>조천</option><option>구좌</option>
+              <option>성산</option><option>표선</option><option>남원</option><option>대정</option><option>안덕</option>
+            </select></div>
+          <div class="set"><div class="lab">시간 <small style="color:var(--muted)">시작 ~ 종료</small></div><div style="display:flex;align-items:center;gap:6px"><input type="time" data-sign="start" style="flex:1;min-width:0"><span style="color:var(--muted)">~</span><input type="time" data-sign="end" style="flex:1;min-width:0"></div></div>
+        </div>
+      </div>
+
       <div class="section">
         <h2>직접 입력</h2>
         <div class="row">
@@ -360,21 +375,12 @@
     <!-- 서명부 탭 -->
     <div class="card tabpanel" id="tab-sign">
       <div class="section">
-        <h2>행사 정보</h2>
+        <h2>서명부 설정</h2>
         <div class="grid2">
-          <div class="set" style="grid-column:1/-1"><div class="lab">행사명 <small style="color:var(--muted)">「 」 안에 들어갑니다</small></div><input type="text" data-sign="title" placeholder="예: 2026년 하반기 청렴교육"></div>
-          <div class="set"><div class="lab">날짜</div><input type="date" data-sign="date"></div>
-          <div class="set"><div class="lab">장소</div><input type="text" data-sign="place" placeholder="예: 도청 대회의실"></div>
-          <div class="set" style="grid-column:1/-1"><div class="lab">지역 <small style="color:var(--muted)">행사 당일 날씨에 쓰입니다</small></div>
-            <select data-sign="region">
-              <option>제주시</option><option>서귀포시</option><option>한림</option><option>애월</option><option>조천</option><option>구좌</option>
-              <option>성산</option><option>표선</option><option>남원</option><option>대정</option><option>안덕</option>
-            </select></div>
-          <div class="set"><div class="lab">시작 시간</div><input type="time" data-sign="start"></div>
-          <div class="set"><div class="lab">종료 시간</div><input type="time" data-sign="end"></div>
           <div class="set" style="grid-column:1/-1"><div class="lab">명단 뒤에 빈 줄 더 넣기 <span><b id="extraVal">0</b>줄</span></div><input type="range" min="0" max="40" step="1" data-sign="extra"></div>
         </div>
-        <div class="hint">명단은 「명단 입력」 탭의 순서대로 들어가고, 한 쪽에 20명씩 나뉩니다. 마지막 쪽의 남는 줄은 빈칸(번호만)으로 채워져 현장 참석자가 적을 수 있습니다.<br>
+        <div class="hint">행사명·날짜·장소·시간은 「행사·명단」 탭의 <b>행사 정보</b>에서 넣습니다.<br>
+        명단은 「행사·명단」 탭의 순서대로 들어가고, 한 쪽에 20명씩 나뉩니다. 마지막 쪽의 남는 줄은 빈칸(번호만)으로 채워져 현장 참석자가 적을 수 있습니다.<br>
         행사명·날짜·시간을 비워 두면 양식의 "000", "2000. 00. 00." 자리가 그대로 남습니다.</div>
       </div>
     </div>
@@ -386,7 +392,7 @@
         <div class="grid2">
           <div class="set"><div class="lab">꼬리표 <small style="color:var(--muted)">제목 위 주황 표시 · 비우면 빠짐</small></div><input type="text" data-door="badge" placeholder="예: 회의 안내"></div>
           <div class="set"><div class="lab">용지</div><select data-door="orient"><option value="landscape">A4 가로</option><option value="portrait">A4 세로</option></select></div>
-          <div class="set" style="grid-column:1/-1"><div class="lab">제목 <small style="color:var(--muted)">Enter로 줄을 나눌 수 있습니다</small></div><textarea data-door="title" rows="2" placeholder="비워 두면 서명부 탭의 행사명이 들어갑니다"></textarea></div>
+          <div class="set" style="grid-column:1/-1"><div class="lab">제목 <small style="color:var(--muted)">Enter로 줄을 나눌 수 있습니다</small></div><textarea data-door="title" rows="2" placeholder="비워 두면 행사 정보의 행사명이 들어갑니다"></textarea></div>
         </div>
         <div class="hint" id="doorTitleHint"></div>
       </div>
@@ -395,7 +401,7 @@
         <h2>안내 항목</h2>
         <div class="drows" id="doorRows"></div>
         <div class="row" style="margin-top:10px"><button class="sm" id="doorAddRow">+ 항목 추가</button></div>
-        <div class="hint">「일시」·「장소」 칸을 비워 두면 서명부 탭의 날짜·시간·장소가 자동으로 들어갑니다. 내용이 빈 항목은 인쇄·저장할 때 빠집니다.</div>
+        <div class="hint">「일시」·「장소」 칸을 비워 두면 행사 정보의 날짜·시간·장소가 자동으로 들어갑니다. 내용이 빈 항목은 인쇄·저장할 때 빠집니다.</div>
       </div>
 
       <div class="section">
@@ -1190,7 +1196,7 @@ $('#extraVal').textContent = sign.extra;
 function signTargets(onlyChecked){
   if(onlyChecked){
     const sel = list.filter(r=>r.checked);
-    if(!sel.length){ alert('체크한 사람이 없습니다. 「명단 입력」 탭의 표 왼쪽 칸을 체크해 주세요.'); return null; }
+    if(!sel.length){ alert('체크한 사람이 없습니다. 「행사·명단」 탭의 표 왼쪽 칸을 체크해 주세요.'); return null; }
     return sel.filter(r=>r.name);
   }
   return list.filter(r=>r.name);   // 명단이 비어 있으면 빈 서명부
@@ -1309,7 +1315,7 @@ const round1 = v => v==null ? '-' : (Math.round(v*10)/10);
 
 // 날짜 확인: 불러올 수 있으면 null, 아니면 안내 문구
 function wxBlocker(){
-  if(!sign.date) return {msg:'행사 날짜를 넣으면 날씨를 알려드려요. (서명부 탭 → 행사 정보)'};
+  if(!sign.date) return {msg:'행사 날짜를 넣으면 날씨를 알려드려요. (위쪽 행사 정보에 날짜 입력)'};
   if(!/^\d{4}-\d{2}-\d{2}$/.test(sign.date)) return {msg:'행사 날짜 형식이 올바르지 않아요.', err:true};
   const diff = dayDiff(seoulToday(), sign.date);
   if(diff < 0) return {msg:'지난 날짜라 예보를 볼 수 없어요. 행사 날짜를 확인해 주세요.', err:true};
@@ -1360,7 +1366,7 @@ async function loadWeather(force){
 
 function renderWeather(){
   const region = REGIONS[sign.region] ? sign.region : '제주시';
-  $('#wxWhere').textContent = `${region}` + (sign.date ? ` · ${fmtKDate(sign.date)}` : '') + ' · 날짜·지역·시간은 서명부 탭에서 바꿀 수 있어요';
+  $('#wxWhere').textContent = `${region}` + (sign.date ? ` · ${fmtKDate(sign.date)}` : '') + ' · 날짜·지역·시간은 왼쪽 행사 정보에서 바꿀 수 있어요';
   $('#wxChecked').textContent = wx.checked && wx.status==='ok'
     ? '마지막 확인 ' + wx.checked.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}) : '';
   const body = $('#wxBody');
@@ -1425,7 +1431,7 @@ try{
 let doorSaveTimer = null;
 function saveDoor(){ clearTimeout(doorSaveTimer); doorSaveTimer = setTimeout(()=>lsSet(LS.door, JSON.stringify(door)), 250); }
 
-// 서명부 탭의 행사 정보에서 자동으로 채울 값
+// 「행사·명단」 탭의 행사 정보에서 자동으로 채울 값
 function doorAuto(kind){
   if(kind==='when'){
     if(!sign.date) return '';
@@ -1556,7 +1562,7 @@ function renderDoor(){
   const auto = (sign.title||'').trim();
   $('#doorTitleHint').textContent = door.title.trim() ? '' :
     auto ? `지금은 서명부의 행사명 「${auto}」이(가) 들어갑니다. 길면 띄어쓰기에서 자동으로 두 줄로 나눕니다.`
-         : '제목을 쓰거나, 서명부 탭에서 행사명을 넣어 주세요.';
+         : '제목을 쓰거나, 「행사·명단」 탭의 행사 정보에 행사명을 넣어 주세요.';
 }
 
 function renderDoorRows(){
