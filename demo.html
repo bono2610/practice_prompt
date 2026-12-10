@@ -1561,7 +1561,7 @@ function renderDoor(){
   stage.innerHTML = doorSVG();
   const auto = (sign.title||'').trim();
   $('#doorTitleHint').textContent = door.title.trim() ? '' :
-    auto ? `지금은 서명부의 행사명 「${auto}」이(가) 들어갑니다. 길면 띄어쓰기에서 자동으로 두 줄로 나눕니다.`
+    auto ? `지금은 행사 정보의 행사명 「${auto}」이(가) 들어갑니다. 길면 띄어쓰기에서 자동으로 두 줄로 나눕니다.`
          : '제목을 쓰거나, 「행사·명단」 탭의 행사 정보에 행사명을 넣어 주세요.';
 }
 
@@ -1571,7 +1571,7 @@ function renderDoorRows(){
     let ph = '내용';
     if(r.auto){
       const v = doorAuto(r.auto);
-      ph = v ? '자동: ' + v : (r.auto==='when' ? '비우면 서명부의 날짜·시간' : '비우면 서명부의 장소');
+      ph = v ? '자동: ' + v : (r.auto==='when' ? '비우면 행사 정보의 날짜·시간' : '비우면 행사 정보의 장소');
     }
     return `<div class="drow" data-i="${i}">
       <input type="text" data-k="label" value="${esc(r.label)}" placeholder="항목명">
